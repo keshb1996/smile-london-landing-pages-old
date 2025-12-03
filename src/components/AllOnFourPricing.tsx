@@ -148,7 +148,7 @@ const AllOnFourPricing = () => {
                 </Dialog>
                 
                 <div className="text-center">
-                  <p className="text-lg font-semibold">Call: 020 7183 4091</p>
+                  <p className="text-lg font-semibold">Call: 020 4540 1566</p>
                   <p className="text-sm opacity-75">Speak to our treatment coordinator</p>
                 </div>
               </div>

@@ -110,7 +110,7 @@ const AllOnFourFAQ = () => {
                 </Dialog>
                 
                 <div className="text-center">
-                  <p className="font-semibold">Call: 020 7183 4091</p>
+                  <p className="font-semibold">Call: 020 4540 1566</p>
                   <p className="text-sm text-muted-foreground">Mon-Sun: 8am-8pm</p>
                 </div>
               </div>
