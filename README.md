@@ -60,6 +60,39 @@ This project is built with:
 - shadcn-ui
 - Tailwind CSS
 
+## CRM (`/crm`)
+
+A custom CRM interface backed by Airtable lives at `/crm`. It is gated behind Supabase Auth and proxies all Airtable traffic through a Supabase Edge Function so the Airtable PAT never ships to the browser.
+
+### One-time setup
+
+1. **Airtable base** — create a table with these fields (single-select option labels matter):
+   - `Full Name` (single line text)
+   - `Email` (email)
+   - `Phone` (phone)
+   - `Treatment Type` (single select: `Invisalign`, `All-on-4`, `Whitening`, `Other`)
+   - `Lead Source` (single select: `Organic`, `Paid`, `Referral`, `Direct`)
+   - `Page Path` (single line text)
+   - `Notes` (long text)
+   - `Status` (single select: `New`, `Contacted`, `Booked`, `Won`, `Lost`)
+   - `Created` (created time)
+2. **Supabase user** — in the Supabase dashboard, `Auth → Users → Add user`. Use that email/password to log in at `/crm`.
+3. **Edge function secrets**:
+   ```sh
+   supabase secrets set \
+     AIRTABLE_PAT=pat_xxx \
+     AIRTABLE_BASE_ID=appXXXXXXXXXXXXXX \
+     AIRTABLE_TABLE_NAME=Leads
+   ```
+4. **Deploy the function**:
+   ```sh
+   supabase functions deploy airtable-crm
+   ```
+
+### Using it
+
+Visit `/crm`, sign in, then create / edit / filter / delete leads. Mutations call the Edge Function, which verifies the Supabase JWT before touching Airtable.
+
 ## How can I deploy this project?
 
 Simply open [Lovable](https://lovable.dev/projects/dcdb03a0-2fe7-4b87-a7a3-791e74b0ff31) and click on Share -> Publish.
