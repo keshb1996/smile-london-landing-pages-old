@@ -6,7 +6,9 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import Invisalign from "./pages/Invisalign";
 import AllOnFour from "./pages/AllOnFour";
+import Crm from "./pages/Crm";
 import NotFound from "./pages/NotFound";
+import { RequireAuth } from "./components/crm/RequireAuth";
 
 const queryClient = new QueryClient();
 
@@ -21,6 +23,7 @@ const App = () => {
             <Route path="/" element={<Index />} />
             <Route path="/invisalign" element={<Invisalign />} />
             <Route path="/all-on-4" element={<AllOnFour />} />
+            <Route path="/crm" element={<RequireAuth><Crm /></RequireAuth>} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
